@@ -4,7 +4,9 @@ Pet Feature Match - aligns the photo to the painted portrait (keypoint trackers,
 Pet Feature Uncrop - puts the repainted head crop back into the portrait;
 Pet Likeness Score - DINOv2 / CLIP similarity of the painted head and the photo head;
 Pet Grounded Layout (grounded.py) - one or several animals, each bust always starts at the bottom edge.
-The work is done in featcore.py, reloaded on every run (experiment: edit and re-queue, no restart)."""
+The work is done in featcore.py. With the environment variable PET_FEAT_DEV=1 it is reloaded on every
+run (lab: edit featcore.py and re-queue, no restart); otherwise it is loaded once, so the DINOv2 / CLIP /
+RAFT models it caches stay in memory between runs."""
 import importlib
 import json
 import os
@@ -14,13 +16,16 @@ import torch
 from . import featcore
 
 _CORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "featcore.py")
+_DEV = os.environ.get("PET_FEAT_DEV", "").strip() not in ("", "0")
 
 
 def _core():
+    """featcore; in dev mode reloaded first (a reload also empties its model cache featcore._M)."""
     global featcore
-    from . import transforms
-    importlib.reload(transforms)
-    featcore = importlib.reload(featcore)
+    if _DEV:
+        from . import transforms
+        importlib.reload(transforms)
+        featcore = importlib.reload(featcore)
     return featcore
 
 
@@ -67,7 +72,7 @@ class PetFeatureMatch:
 
     @classmethod
     def IS_CHANGED(cls, **kw):
-        return os.path.getmtime(_CORE)
+        return os.path.getmtime(_CORE) if _DEV else ""  # dev: an edited featcore.py re-runs the node
 
     def run(self, painting, photo, painting_head, photo_head, method, compare, sensitivity, max_area, size,
             min_aligned=0.75, transform="legacy", init="none"):
@@ -150,7 +155,7 @@ class PetLikenessScore:
 
     @classmethod
     def IS_CHANGED(cls, **kw):
-        return os.path.getmtime(_CORE)
+        return os.path.getmtime(_CORE) if _DEV else ""
 
     def run(self, painting, photo, painting_head, photo_head, label):
         fc = _core()
