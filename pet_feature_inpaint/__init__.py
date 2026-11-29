@@ -3,7 +3,9 @@ Pet Feature Match - aligns the photo to the painted portrait (keypoint trackers,
     patch features), finds features of the photo that the painting lost and pastes them in;
 Pet Feature Uncrop - puts the repainted head crop back into the portrait;
 Pet Likeness Score - DINOv2 / CLIP similarity of the painted head and the photo head;
-Pet Grounded Layout (grounded.py) - one or several animals, each bust always starts at the bottom edge.
+Pet Grounded Layout (grounded.py) - one or several animals, each bust always starts at the bottom edge;
+Pet Transfer Spots (safe group pairing) (spots.py) - nose freckles, a group is only changed when every
+    animal's nose was found exactly once.
 The work is done in featcore.py. With the environment variable PET_FEAT_DEV=1 it is reloaded on every
 run (lab: edit featcore.py and re-queue, no restart); otherwise it is loaded once, so the DINOv2 / CLIP /
 RAFT models it caches stay in memory between runs."""
@@ -166,11 +168,13 @@ class PetLikenessScore:
 
 
 from .grounded import PetGroundedLayout  # noqa: E402
+from .spots import PetTransferSpotsSafe  # noqa: E402
 
 NODE_CLASS_MAPPINGS = {"PetFeatureMatch": PetFeatureMatch, "PetFeatureUncrop": PetFeatureUncrop,
                        "PetLikenessScore": PetLikenessScore, "PetStrengthMerge": PetStrengthMerge,
-                       "PetGroundedLayout": PetGroundedLayout}
+                       "PetGroundedLayout": PetGroundedLayout, "PetTransferSpotsSafe": PetTransferSpotsSafe}
 NODE_DISPLAY_NAME_MAPPINGS = {"PetGroundedLayout": "Pet Grounded Layout (bust always on the bottom edge)",
+                              "PetTransferSpotsSafe": "Pet Transfer Spots (safe group pairing)",
                               "PetFeatureMatch": "Pet Feature Match (experimental)",
                               "PetFeatureUncrop": "Pet Feature Uncrop (experimental)",
                               "PetStrengthMerge": "Pet Strength Merge (experimental)",
