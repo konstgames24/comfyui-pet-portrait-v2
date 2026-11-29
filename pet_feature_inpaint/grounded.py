@@ -89,11 +89,22 @@ def _spans(m, y0, y1):
     return left, right, width
 
 
+def _drop_thin_strands(m, y0, y1):
+    """Mask without thin horizontal strands (whiskers, stray hairs): vertical opening with a kernel of
+    ~2 % of the animal's height. Solid fur survives, a few-pixel-high whisker does not."""
+    k = max(3, int(0.02 * (y1 - y0)) | 1)
+    b = (m > 0.5).float()[None, None]
+    er = -F.max_pool2d(-b, (k, 1), stride=1, padding=(k // 2, 0))
+    return F.max_pool2d(er, (k, 1), stride=1, padding=(k // 2, 0))[0, 0]
+
+
 def close_lower_bust(m, y0, y1, share=0.4):
     """Fill gaps across each row of the lowest `share` of the animal (a light chest the background
-    remover missed would otherwise leave holes open onto the bottom edge)."""
+    remover missed would otherwise leave holes open onto the bottom edge). Row spans come from the
+    mask without thin strands: a whisker sticking out sideways must not pull a band of the painting's
+    background (between the body and the whisker tip) into the pasted animal."""
     ya = int(y1 - share * (y1 - y0))
-    left, right, width = _spans(m, ya, y1)
+    left, right, width = _spans(_drop_thin_strands(m, y0, y1), ya, y1)
     xs = torch.arange(m.shape[1], device=m.device)[None]
     fill = ((xs >= left[:, None]) & (xs <= right[:, None]) & (width[:, None] > 0)).to(m)
     m = m.clone()
@@ -119,7 +130,7 @@ def _paint_strength(img, m, y0, y1):
 def solid_bottom(m, y0, y1, img=None):
     """Lowest row (exclusive) of the bust that is still SOLID x as wide as the lower bust and, with
     img, painted at least PAINT x as strongly as the chest (not faded out into the background)."""
-    rows = _spans(m, y0, y1)[2]
+    rows = _spans(_drop_thin_strands(m, y0, y1), y0, y1)[2]  # whiskers do not widen a row
     lower = rows[len(rows) // 2:]
     lower = lower[lower > 0]
     if len(lower) == 0:
