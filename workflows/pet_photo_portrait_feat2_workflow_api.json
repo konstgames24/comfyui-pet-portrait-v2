@@ -1284,11 +1284,11 @@
   },
   "97": {
     "inputs": {
-      "protect": 40,
-      "feather": 8,
+      "protect": 2,
+      "feather": 2,
       "limit": 0,
       "image": [
-        "45",
+        "105",
         0
       ],
       "mask": [
@@ -1302,7 +1302,130 @@
     },
     "class_type": "PetFlattenBackground",
     "_meta": {
-      "title": "Ровный фон после SDXL: только там, где SDXL не рисовал"
+      "title": "Ровный фон после SDXL: от 2 px за кромкой"
+    }
+  },
+  "98": {
+    "inputs": {
+      "expand": -12,
+      "tapered_corners": true,
+      "mask": [
+        "94",
+        0
+      ]
+    },
+    "class_type": "GrowMask",
+    "_meta": {
+      "title": "Кромка: маска животных минус 12 px"
+    }
+  },
+  "99": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "operation": "subtract",
+      "destination": [
+        "94",
+        0
+      ],
+      "source": [
+        "98",
+        0
+      ]
+    },
+    "class_type": "MaskComposite",
+    "_meta": {
+      "title": "Кромка: кольцо 12 px у контура"
+    }
+  },
+  "100": {
+    "inputs": {
+      "mask": [
+        "99",
+        0
+      ]
+    },
+    "class_type": "MaskToImage",
+    "_meta": {
+      "title": "Кольцо -> картинка"
+    }
+  },
+  "101": {
+    "inputs": {
+      "upscale_method": "bilinear",
+      "scale_by": 1.5,
+      "image": [
+        "100",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "Кольцо x1.5"
+    }
+  },
+  "102": {
+    "inputs": {
+      "blur_radius": 4,
+      "sigma": 2.0,
+      "image": [
+        "101",
+        0
+      ]
+    },
+    "class_type": "ImageBlur",
+    "_meta": {
+      "title": "Мягкое кольцо"
+    }
+  },
+  "103": {
+    "inputs": {
+      "channel": "red",
+      "image": [
+        "102",
+        0
+      ]
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Кольцо -> маска"
+    }
+  },
+  "104": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "scale_by": 1.5,
+      "image": [
+        "28",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "Компоновка x1.5 (чёткая кромка)"
+    }
+  },
+  "105": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "destination": [
+        "45",
+        0
+      ],
+      "source": [
+        "104",
+        0
+      ],
+      "mask": [
+        "103",
+        0
+      ]
+    },
+    "class_type": "ImageCompositeMasked",
+    "_meta": {
+      "title": "Чёткая кромка из компоновки поверх SDXL"
     }
   }
 }

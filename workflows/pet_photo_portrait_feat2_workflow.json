@@ -1,6 +1,6 @@
 {
-  "last_node_id": 97,
-  "last_link_id": 135,
+  "last_node_id": 105,
+  "last_link_id": 147,
   "nodes": [
     {
       "id": 1,
@@ -1673,7 +1673,8 @@
           "links": [
             69,
             91,
-            92
+            92,
+            143
           ],
           "slot_index": 0
         },
@@ -2456,7 +2457,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            131
+            144
           ],
           "slot_index": 0
         }
@@ -2644,7 +2645,7 @@
       "id": 30,
       "type": "SaveImage",
       "pos": [
-        3650,
+        4010,
         2868
       ],
       "size": [
@@ -3109,7 +3110,9 @@
           "links": [
             117,
             119,
-            132
+            132,
+            136,
+            137
           ],
           "slot_index": 0
         }
@@ -3510,7 +3513,7 @@
       "id": 97,
       "type": "PetFlattenBackground",
       "pos": [
-        3270,
+        3630,
         2868
       ],
       "size": [
@@ -3523,7 +3526,7 @@
         {
           "name": "image",
           "type": "IMAGE",
-          "link": 131
+          "link": 147
         },
         {
           "name": "mask",
@@ -3546,18 +3549,359 @@
           "slot_index": 0
         }
       ],
-      "title": "Ровный фон после SDXL: только там, где SDXL не рисовал",
+      "title": "Ровный фон после SDXL: от 2 px за кромкой",
       "properties": {
         "Node name for S&R": "PetFlattenBackground",
         "aux_id": "konstgames24/comfyui-pet-portrait-v2"
       },
       "widgets_values": [
-        40,
-        8,
+        2,
+        2,
         0
       ],
       "color": "#322",
       "order": 81
+    },
+    {
+      "id": 98,
+      "type": "GrowMask",
+      "pos": [
+        30,
+        3548
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 136
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            138
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кромка: маска животных минус 12 px",
+      "properties": {
+        "Node name for S&R": "GrowMask"
+      },
+      "widgets_values": [
+        -12,
+        true
+      ],
+      "color": "#322",
+      "order": 82
+    },
+    {
+      "id": 99,
+      "type": "MaskComposite",
+      "pos": [
+        510,
+        3468
+      ],
+      "size": [
+        260,
+        130
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 137
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 138
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            139
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кромка: кольцо 12 px у контура",
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "color": "#322",
+      "order": 83
+    },
+    {
+      "id": 100,
+      "type": "MaskToImage",
+      "pos": [
+        910,
+        3208
+      ],
+      "size": [
+        260,
+        50
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 139
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            140
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кольцо -> картинка",
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "widgets_values": [],
+      "color": "#322",
+      "order": 84
+    },
+    {
+      "id": 101,
+      "type": "ImageScaleBy",
+      "pos": [
+        1230,
+        3038
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 140
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            141
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кольцо x1.5",
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "bilinear",
+        1.5
+      ],
+      "color": "#322",
+      "order": 85
+    },
+    {
+      "id": 102,
+      "type": "ImageBlur",
+      "pos": [
+        1550,
+        3008
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 141
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            142
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Мягкое кольцо",
+      "properties": {
+        "Node name for S&R": "ImageBlur"
+      },
+      "widgets_values": [
+        4,
+        2.0
+      ],
+      "color": "#322",
+      "order": 86
+    },
+    {
+      "id": 103,
+      "type": "ImageToMask",
+      "pos": [
+        1870,
+        3078
+      ],
+      "size": [
+        260,
+        60
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 142
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            146
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кольцо -> маска",
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "color": "#322",
+      "order": 87
+    },
+    {
+      "id": 104,
+      "type": "ImageScaleBy",
+      "pos": [
+        2950,
+        3098
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 143
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            145
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Компоновка x1.5 (чёткая кромка)",
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "lanczos",
+        1.5
+      ],
+      "color": "#322",
+      "order": 88
+    },
+    {
+      "id": 105,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        3270,
+        2868
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 144
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 145
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 146
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            147
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Чёткая кромка из компоновки поверх SDXL",
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "color": "#322",
+      "order": 89
     }
   ],
   "links": [
@@ -4538,14 +4882,6 @@
       "MASK"
     ],
     [
-      131,
-      45,
-      0,
-      97,
-      0,
-      "IMAGE"
-    ],
-    [
       132,
       94,
       0,
@@ -4576,6 +4912,102 @@
       19,
       2,
       "CONDITIONING"
+    ],
+    [
+      136,
+      94,
+      0,
+      98,
+      0,
+      "MASK"
+    ],
+    [
+      137,
+      94,
+      0,
+      99,
+      0,
+      "MASK"
+    ],
+    [
+      138,
+      98,
+      0,
+      99,
+      1,
+      "MASK"
+    ],
+    [
+      139,
+      99,
+      0,
+      100,
+      0,
+      "MASK"
+    ],
+    [
+      140,
+      100,
+      0,
+      101,
+      0,
+      "IMAGE"
+    ],
+    [
+      141,
+      101,
+      0,
+      102,
+      0,
+      "IMAGE"
+    ],
+    [
+      142,
+      102,
+      0,
+      103,
+      0,
+      "IMAGE"
+    ],
+    [
+      143,
+      28,
+      0,
+      104,
+      0,
+      "IMAGE"
+    ],
+    [
+      144,
+      45,
+      0,
+      105,
+      0,
+      "IMAGE"
+    ],
+    [
+      145,
+      104,
+      0,
+      105,
+      1,
+      "IMAGE"
+    ],
+    [
+      146,
+      103,
+      0,
+      105,
+      2,
+      "MASK"
+    ],
+    [
+      147,
+      105,
+      0,
+      97,
+      0,
+      "IMAGE"
     ]
   ],
   "groups": [
@@ -4663,8 +5095,8 @@
       "bounding": [
         0,
         2782,
-        4100,
-        866
+        4460,
+        886
       ],
       "color": "#b58b2a",
       "font_size": 24,

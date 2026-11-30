@@ -6,8 +6,10 @@ Photo → pastel painted pet portrait. One node pack with two parts:
   flat background (pure PyTorch);
 * `pet_feature_inpaint/` (experimental) — restores features of the real animal that the generated
   portrait lost: heads from Qwen3-VL eye/nose points, photo aligned to the painting
-  (homography/RANSAC + TPS), DINOv2 semantic × Lab appearance difference → mask, safety gate that skips
-  the paste when the pose differs too much;
+  (homography/RANSAC + TPS), DINOv2 semantic × Lab appearance difference → mask, safety gates that skip
+  the paste when the pose differs too much or when the photo is blurrier than the painting there (a
+  small head on the photo, magnified to the portrait: `detail_ratio` < 0.7 in the report). Nothing is
+  pasted near the head crop's border, and only the change goes back into the portrait;
 * `pet_feature_inpaint/grounded.py` — **Pet Grounded Layout**, the layout used by the workflow: every
   animal (alone or in a group, each placed on its own) starts at the bottom edge and never floats.
   Its solid bust, not a shadow, a stray tuft or a painted fade-out, runs 4 % past the edge. The brushy
@@ -31,11 +33,14 @@ between runs.
 `workflows/pet_photo_portrait_feat2_workflow.json` (API format: `*_api.json`):
 background colour (one per photo) → Qwen3-VL description → FLUX.2 klein → coat colours → grounded
 layout → nose freckles → lost features pasted from the photo → flat background → SDXL painterly pass
-(the last step that paints) → background lock → save.
+→ crisp outline → background lock → save.
 
-The background lock is a second Pet Flatten Background after the SDXL decode. It only resets pixels more
-than about 24 px from the animals, where the SDXL pass had zero strength. So the background stays exactly
-flat even when ComfyUI runs out of memory and falls back to tiled VAE decoding, which draws bands.
+SDXL smears the soft fringe of the animals and leaves a grey halo around them. The crisp outline puts the
+layout's own fringe back over the SDXL decode in a 12 px ring inside the animal mask (core GrowMask,
+MaskComposite and ImageCompositeMasked nodes); the ring stays within the fringe, so SDXL's brushwork on
+the animal is kept. The background lock, a second Pet Flatten Background, then resets every pixel more
+than 2 px outside the animal mask to the exact canvas colour, so the background stays flat even when
+ComfyUI runs out of memory and falls back to tiled VAE decoding, which draws bands.
 
 Models:
 
