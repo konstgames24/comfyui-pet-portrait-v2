@@ -225,7 +225,7 @@
   },
   "10": {
     "inputs": {
-      "value": "Keep its species, breed, anatomy, ear shape, coat colors, fur pattern, markings, eye color and facial features exactly as in the reference image. Portrait composition: only the head and the upper chest, the animal faces the viewer frontally and looks directly into the camera with direct eye contact, symmetrical calm pose, perfectly centered horizontally, the muzzle and eyes are the focal point. Empty background above the ears. The chest fills the bottom of the picture and continues past the bottom edge, cropped by the frame, with no fade-out and no vignette at the bottom; the body does not touch the left and right edges. Background: a perfectly flat, smooth, uniform solid"
+      "value": "Keep its species, breed, anatomy, ear shape, coat colors, fur pattern, markings, eye color and facial features exactly as in the reference image. Paint only the animal itself: no collar, no harness, no bandana, no scarf, no tag, no leash, no hat, no clothes and no other accessories, even if the reference image shows them. Portrait composition: only the head and the upper chest, the animal faces the viewer frontally and looks directly into the camera with direct eye contact, symmetrical calm pose, perfectly centered horizontally, the muzzle and eyes are the focal point. Empty background above the ears. The chest fills the bottom of the picture and continues past the bottom edge, cropped by the frame, with no fade-out and no vignette at the bottom; the body does not touch the left and right edges. Background: a perfectly flat, smooth, uniform solid"
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
@@ -675,7 +675,7 @@
         0
       ]
     },
-    "class_type": "PetMatchColors",
+    "class_type": "PetMatchColorsSafe",
     "_meta": {
       "title": "Цвета шерсти — как на фото"
     }

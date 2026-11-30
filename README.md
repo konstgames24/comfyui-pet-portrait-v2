@@ -14,8 +14,14 @@ Photo → pastel painted pet portrait. One node pack with two parts:
   animal (alone or in a group, each placed on its own) starts at the bottom edge and never floats.
   Its solid bust, not a shadow, a stray tuft or a painted fade-out, runs 4 % past the edge. The brushy
   fade ends below the edge. Without a usable head box, the whole animal is fitted from `top_space`
-  down to the edge. Whiskers and stray hairs sticking out sideways do not widen the bust, so no band of
-  the painting's background is pasted beside the shoulders;
+  down to the edge. Whiskers and stray hairs sticking out sideways do not widen the bust, and where the
+  lower bust is closed across gaps (holes the background remover left in the chest) only painted fur is
+  filled, never the painting's own background, so no band or block of it is pasted beside the shoulders
+  or between the body and a tail;
+* `pet_feature_inpaint/colors.py` — **Pet Match Colors (robust)**: the coat colours of the photo, like Pet
+  Match Colors, but with medians, a spread that changes by at most 1.25× and photo pixels far from the
+  coat's typical colour (accessories, tongue) left out, so a pink harness or a party hat no longer paints
+  red eye rims or a turquoise nose;
 * `pet_feature_inpaint/spots.py` — **Pet Transfer Spots (safe group pairing)**: nose freckles from the
   photo, like Pet Transfer Spots, but a group portrait is only changed when Qwen3-VL found exactly one
   nose per animal (a missed or doubled nose would otherwise give an animal its neighbour's freckles).
