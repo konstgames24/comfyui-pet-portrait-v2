@@ -98,15 +98,35 @@ def _drop_thin_strands(m, y0, y1):
     return F.max_pool2d(er, (k, 1), stride=1, padding=(k // 2, 0))[0, 0]
 
 
-def close_lower_bust(m, y0, y1, share=0.4):
+# a filled gap pixel must differ at least this much (sum of |dR|+|dG|+|dB|, 0..3) from the painting's own
+# background: otherwise it IS the background (between the body and a tail, a paw, a whisker tip)
+BG_DIST = 0.15
+
+
+def painting_background(img, m):
+    """Median colour of the painting outside the animal, or None if too little of it is visible."""
+    out = m < 0.1
+    if img is None or out.sum() < 500:
+        return None
+    return img[out].median(0).values
+
+
+def close_lower_bust(m, y0, y1, share=0.4, img=None):
     """Fill gaps across each row of the lowest `share` of the animal (a light chest the background
     remover missed would otherwise leave holes open onto the bottom edge). Row spans come from the
     mask without thin strands: a whisker sticking out sideways must not pull a band of the painting's
-    background (between the body and the whisker tip) into the pasted animal."""
+    background (between the body and the whisker tip) into the pasted animal. With img, only gap pixels
+    that do not look like the painting's background are filled: a tail or a paw painted beside the body
+    widens the row spans too, and the background between them was pasted as a rectangle (r02 on
+    RunComfy, 30 Nov 2026)."""
     ya = int(y1 - share * (y1 - y0))
     left, right, width = _spans(_drop_thin_strands(m, y0, y1), ya, y1)
     xs = torch.arange(m.shape[1], device=m.device)[None]
     fill = ((xs >= left[:, None]) & (xs <= right[:, None]) & (width[:, None] > 0)).to(m)
+    bg = painting_background(img, m)
+    if bg is not None:
+        fur = ((img[ya:y1] - bg).abs().sum(-1) > BG_DIST).to(m)
+        fill = fill * fur
     m = m.clone()
     m[ya:y1] = torch.maximum(m[ya:y1], fill)
     return m
@@ -191,7 +211,7 @@ def plan_animal(img, m, head_text, ch, top_space, head_height, overflow, max_gro
     if len(ys) == 0:
         return None
     bb = (ys.min().item(), ys.max().item() + 1, xs.min().item(), xs.max().item() + 1)
-    m = close_lower_bust(m, bb[0], bb[1])
+    m = close_lower_bust(m, bb[0], bb[1], img=img)
     hx0, hy0, hx1, hy1, trusted = _head(m, bb, head_text, img.shape[1], img.shape[0])
     ysb = solid_bottom(m, bb[0], bb[1], img)
     top, line = top_space * ch, ch * (1 + overflow)

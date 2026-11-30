@@ -173,12 +173,15 @@ class PetLikenessScore:
 
 from .grounded import PetGroundedLayout  # noqa: E402
 from .spots import PetTransferSpotsSafe  # noqa: E402
+from .colors import PetMatchColorsSafe  # noqa: E402
 
 NODE_CLASS_MAPPINGS = {"PetFeatureMatch": PetFeatureMatch, "PetFeatureUncrop": PetFeatureUncrop,
                        "PetLikenessScore": PetLikenessScore, "PetStrengthMerge": PetStrengthMerge,
-                       "PetGroundedLayout": PetGroundedLayout, "PetTransferSpotsSafe": PetTransferSpotsSafe}
+                       "PetGroundedLayout": PetGroundedLayout, "PetTransferSpotsSafe": PetTransferSpotsSafe,
+                       "PetMatchColorsSafe": PetMatchColorsSafe}
 NODE_DISPLAY_NAME_MAPPINGS = {"PetGroundedLayout": "Pet Grounded Layout (bust always on the bottom edge)",
                               "PetTransferSpotsSafe": "Pet Transfer Spots (safe group pairing)",
+                              "PetMatchColorsSafe": "Pet Match Colors (robust: accessories cannot recolour)",
                               "PetFeatureMatch": "Pet Feature Match (experimental)",
                               "PetFeatureUncrop": "Pet Feature Uncrop (experimental)",
                               "PetStrengthMerge": "Pet Strength Merge (experimental)",
