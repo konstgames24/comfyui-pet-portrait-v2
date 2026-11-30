@@ -106,7 +106,8 @@ class PetFeatureUncrop:
         regions = json.loads(region)
         if isinstance(regions, dict):
             regions = [regions]
-        out = _nchw(painting)
+        src = _nchw(painting)
+        out = src
         full = torch.zeros_like(out[:, :1])  # where the crops changed the portrait (full frame)
         X = patch.permute(0, 3, 1, 2).float().cpu()
         M = (mask if mask.dim() == 3 else mask[:, 0]).float().cpu()[:, None]
@@ -114,7 +115,10 @@ class PetFeatureUncrop:
             M = torch.nn.functional.interpolate(M, size=X.shape[2:], mode="bilinear", align_corners=False)
         for i, r in enumerate(regions):  # one head crop per animal
             reg = (r["cx"], r["cy"], r["side"])
-            out = fc.uncrop(out, X[i:i + 1], M[i:i + 1], reg)
+            # only the change goes back (the crop of the unedited portrait is the base), so pixels the
+            # paste did not touch stay exactly as painted instead of coming back resampled twice
+            base = fc.crop(src, reg, X.shape[-1])
+            out = fc.uncrop_delta(out, X[i:i + 1], base, M[i:i + 1], reg)
             full = fc.uncrop(full, torch.ones_like(M[i:i + 1]), M[i:i + 1], reg)
         return (_nhwc(out, painting), full[:, 0].clamp(0, 1).to(painting.device))
 
