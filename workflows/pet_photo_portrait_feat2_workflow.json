@@ -1,13 +1,13 @@
 {
-  "last_node_id": 96,
-  "last_link_id": 128,
+  "last_node_id": 105,
+  "last_link_id": 147,
   "nodes": [
     {
       "id": 1,
       "type": "UNETLoader",
       "pos": [
-        40,
-        60
+        30,
+        86
       ],
       "size": [
         340,
@@ -40,8 +40,8 @@
       "id": 2,
       "type": "CLIPLoader",
       "pos": [
-        40,
-        190
+        30,
+        256
       ],
       "size": [
         340,
@@ -75,8 +75,8 @@
       "id": 3,
       "type": "VAELoader",
       "pos": [
-        40,
-        340
+        30,
+        446
       ],
       "size": [
         340,
@@ -110,8 +110,8 @@
       "id": 4,
       "type": "LoadBackgroundRemovalModel",
       "pos": [
-        40,
-        440
+        30,
+        586
       ],
       "size": [
         340,
@@ -145,8 +145,8 @@
       "id": 51,
       "type": "CLIPLoader",
       "pos": [
-        40,
-        1300
+        30,
+        906
       ],
       "size": [
         340,
@@ -188,8 +188,8 @@
       "id": 5,
       "type": "LoadImage",
       "pos": [
-        420,
-        60
+        510,
+        86
       ],
       "size": [
         320,
@@ -207,7 +207,8 @@
             2,
             4,
             98,
-            99
+            99,
+            129
           ],
           "slot_index": 0
         },
@@ -232,8 +233,8 @@
       "id": 55,
       "type": "TextGenerate",
       "pos": [
-        420,
-        1660
+        890,
+        86
       ],
       "size": [
         420,
@@ -288,8 +289,8 @@
       "id": 57,
       "type": "PreviewAny",
       "pos": [
-        880,
-        1660
+        1370,
+        86
       ],
       "size": [
         360,
@@ -316,8 +317,8 @@
       "id": 56,
       "type": "PetSplitAnimals",
       "pos": [
-        880,
-        1900
+        1370,
+        366
       ],
       "size": [
         360,
@@ -345,7 +346,6 @@
           "links": [
             7,
             8,
-            14,
             66
           ],
           "slot_index": 0
@@ -367,8 +367,8 @@
       "id": 6,
       "type": "RemoveBackground",
       "pos": [
-        780,
-        60
+        2370,
+        86
       ],
       "size": [
         260,
@@ -395,7 +395,6 @@
           "type": "MASK",
           "links": [
             9,
-            15,
             67
           ],
           "slot_index": 0
@@ -411,8 +410,8 @@
       "id": 7,
       "type": "ImageCropToMask",
       "pos": [
-        780,
-        160
+        2690,
+        86
       ],
       "size": [
         300,
@@ -465,8 +464,8 @@
       "id": 8,
       "type": "PreviewImage",
       "pos": [
-        1120,
-        60
+        3050,
+        86
       ],
       "size": [
         300,
@@ -493,8 +492,8 @@
       "id": 50,
       "type": "TextGenerate",
       "pos": [
-        420,
-        1300
+        3050,
+        506
       ],
       "size": [
         420,
@@ -549,8 +548,8 @@
       "id": 52,
       "type": "PreviewAny",
       "pos": [
-        880,
-        1300
+        3530,
+        86
       ],
       "size": [
         360,
@@ -577,8 +576,8 @@
       "id": 27,
       "type": "PetPastelPalette",
       "pos": [
-        40,
-        560
+        1370,
+        886
       ],
       "size": [
         380,
@@ -591,12 +590,12 @@
         {
           "name": "image",
           "type": "IMAGE",
-          "link": 14
+          "link": 129
         },
         {
           "name": "mask",
           "type": "MASK",
-          "link": 15
+          "link": 130
         }
       ],
       "outputs": [
@@ -617,7 +616,7 @@
           "slot_index": 1
         }
       ],
-      "title": "Цвет фона: палитра из 24 пастельных тонов",
+      "title": "Цвет фона: один на всё фото (24 пастельных тона)",
       "properties": {
         "Node name for S&R": "PetPastelPalette",
         "aux_id": "konstgames24/comfyui-pet-portrait-v2"
@@ -627,7 +626,7 @@
         896,
         1120,
         0,
-        "randomize"
+        "fixed"
       ],
       "color": "#232"
     },
@@ -635,8 +634,8 @@
       "id": 32,
       "type": "PrimitiveString",
       "pos": [
-        40,
-        710
+        3050,
+        1546
       ],
       "size": [
         380,
@@ -668,8 +667,8 @@
       "id": 10,
       "type": "PrimitiveStringMultiline",
       "pos": [
-        40,
-        800
+        3530,
+        986
       ],
       "size": [
         380,
@@ -694,15 +693,15 @@
         "Node name for S&R": "PrimitiveStringMultiline"
       },
       "widgets_values": [
-        "Keep its species, breed, anatomy, ear shape, coat colors, fur pattern, markings, eye color and facial features exactly as in the reference image. Portrait composition: only the head and the upper chest, the animal faces the viewer frontally and looks directly into the camera with direct eye contact, symmetrical calm pose, perfectly centered horizontally, the muzzle and eyes are the focal point. Empty background above the ears. The chest fills the bottom of the picture and continues past the bottom edge, cropped by the frame, with no fade-out and no vignette at the bottom; the body does not touch the left and right edges. Background: a perfectly flat, smooth, uniform solid"
+        "Keep its species, breed, anatomy, ear shape, coat colors, fur pattern, markings, eye color and facial features exactly as in the reference image. Paint only the animal itself: no collar, no harness, no bandana, no scarf, no tag, no leash, no hat, no clothes and no other accessories, even if the reference image shows them. Portrait composition: only the head and the upper chest, the animal faces the viewer frontally and looks directly into the camera with direct eye contact, symmetrical calm pose, perfectly centered horizontally, the muzzle and eyes are the focal point. Empty background above the ears. The chest fills the bottom of the picture and continues past the bottom edge, cropped by the frame, with no fade-out and no vignette at the bottom; the body does not touch the left and right edges. Background: a perfectly flat, smooth, uniform solid"
       ]
     },
     {
       "id": 11,
       "type": "PrimitiveStringMultiline",
       "pos": [
-        40,
-        1030
+        4290,
+        296
       ],
       "size": [
         380,
@@ -734,8 +733,8 @@
       "id": 33,
       "type": "StringConcatenate",
       "pos": [
-        460,
-        560
+        3530,
+        576
       ],
       "size": [
         260,
@@ -786,8 +785,8 @@
       "id": 34,
       "type": "StringConcatenate",
       "pos": [
-        460,
-        730
+        3970,
+        86
       ],
       "size": [
         260,
@@ -838,8 +837,8 @@
       "id": 12,
       "type": "StringConcatenate",
       "pos": [
-        460,
-        900
+        4290,
+        86
       ],
       "size": [
         260,
@@ -890,8 +889,8 @@
       "id": 13,
       "type": "StringConcatenate",
       "pos": [
-        460,
-        1070
+        4730,
+        86
       ],
       "size": [
         260,
@@ -942,8 +941,8 @@
       "id": 14,
       "type": "CLIPTextEncode",
       "pos": [
-        760,
-        560
+        5050,
+        86
       ],
       "size": [
         280,
@@ -990,8 +989,8 @@
       "id": 15,
       "type": "VAEEncode",
       "pos": [
-        1120,
-        460
+        30,
+        1802
       ],
       "size": [
         240,
@@ -1017,8 +1016,7 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            29,
-            32
+            29
           ],
           "slot_index": 0
         }
@@ -1033,8 +1031,8 @@
       "id": 16,
       "type": "ReferenceLatent",
       "pos": [
-        1120,
-        550
+        330,
+        1802
       ],
       "size": [
         240,
@@ -1075,8 +1073,8 @@
       "id": 17,
       "type": "ConditioningZeroOut",
       "pos": [
-        1120,
-        640
+        630,
+        1932
       ],
       "size": [
         240,
@@ -1097,7 +1095,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            31
+            135
           ],
           "slot_index": 0
         }
@@ -1109,53 +1107,11 @@
       "widgets_values": []
     },
     {
-      "id": 18,
-      "type": "ReferenceLatent",
-      "pos": [
-        1120,
-        710
-      ],
-      "size": [
-        240,
-        50
-      ],
-      "flags": {},
-      "order": 26,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "conditioning",
-          "type": "CONDITIONING",
-          "link": 31
-        },
-        {
-          "name": "latent",
-          "type": "LATENT",
-          "link": 32
-        }
-      ],
-      "outputs": [
-        {
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "links": [
-            41
-          ],
-          "slot_index": 0
-        }
-      ],
-      "title": "Референс (негатив)",
-      "properties": {
-        "Node name for S&R": "ReferenceLatent"
-      },
-      "widgets_values": []
-    },
-    {
       "id": 63,
       "type": "TextGenerate",
       "pos": [
-        640,
-        1220
+        3050,
+        886
       ],
       "size": [
         420,
@@ -1209,8 +1165,8 @@
       "id": 64,
       "type": "PetCropToBox",
       "pos": [
-        1120,
-        1220
+        3530,
+        366
       ],
       "size": [
         240,
@@ -1256,8 +1212,8 @@
       "id": 65,
       "type": "VAEEncode",
       "pos": [
-        1120,
-        1380
+        330,
+        1932
       ],
       "size": [
         240,
@@ -1283,8 +1239,7 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            40,
-            42
+            40
           ],
           "slot_index": 0
         }
@@ -1299,8 +1254,8 @@
       "id": 66,
       "type": "ReferenceLatent",
       "pos": [
-        1120,
-        1460
+        630,
+        1802
       ],
       "size": [
         240,
@@ -1338,53 +1293,11 @@
       "widgets_values": []
     },
     {
-      "id": 67,
-      "type": "ReferenceLatent",
-      "pos": [
-        1120,
-        1540
-      ],
-      "size": [
-        240,
-        50
-      ],
-      "flags": {},
-      "order": 31,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "conditioning",
-          "type": "CONDITIONING",
-          "link": 41
-        },
-        {
-          "name": "latent",
-          "type": "LATENT",
-          "link": 42
-        }
-      ],
-      "outputs": [
-        {
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "links": [
-            45
-          ],
-          "slot_index": 0
-        }
-      ],
-      "title": "+ морда (негатив)",
-      "properties": {
-        "Node name for S&R": "ReferenceLatent"
-      },
-      "widgets_values": []
-    },
-    {
       "id": 19,
       "type": "CFGGuider",
       "pos": [
-        1400,
-        460
+        930,
+        1802
       ],
       "size": [
         240,
@@ -1407,7 +1320,7 @@
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 45
+          "link": 135
         }
       ],
       "outputs": [
@@ -1432,8 +1345,8 @@
       "id": 20,
       "type": "RandomNoise",
       "pos": [
-        1400,
-        600
+        930,
+        1982
       ],
       "size": [
         240,
@@ -1459,7 +1372,7 @@
       },
       "widgets_values": [
         1,
-        "randomize"
+        "fixed"
       ],
       "color": "#223"
     },
@@ -1467,8 +1380,8 @@
       "id": 21,
       "type": "KSamplerSelect",
       "pos": [
-        1400,
-        730
+        930,
+        2152
       ],
       "size": [
         240,
@@ -1500,8 +1413,8 @@
       "id": 22,
       "type": "Flux2Scheduler",
       "pos": [
-        1400,
-        830
+        930,
+        2292
       ],
       "size": [
         240,
@@ -1535,8 +1448,8 @@
       "id": 23,
       "type": "EmptyFlux2LatentImage",
       "pos": [
-        1400,
-        980
+        930,
+        2482
       ],
       "size": [
         240,
@@ -1570,8 +1483,8 @@
       "id": 24,
       "type": "SamplerCustomAdvanced",
       "pos": [
-        1680,
-        460
+        1230,
+        1802
       ],
       "size": [
         260,
@@ -1634,8 +1547,8 @@
       "id": 25,
       "type": "VAEDecode",
       "pos": [
-        1680,
-        630
+        1550,
+        1802
       ],
       "size": [
         220,
@@ -1678,8 +1591,8 @@
       "id": 26,
       "type": "RemoveBackground",
       "pos": [
-        1960,
-        60
+        1830,
+        2282
       ],
       "size": [
         260,
@@ -1721,8 +1634,8 @@
       "id": 28,
       "type": "PetGroundedLayout",
       "pos": [
-        1960,
-        200
+        3550,
+        1802
       ],
       "size": [
         320,
@@ -1760,7 +1673,8 @@
           "links": [
             69,
             91,
-            92
+            92,
+            143
           ],
           "slot_index": 0
         },
@@ -1776,7 +1690,8 @@
           "name": "canvas",
           "type": "IMAGE",
           "links": [
-            118
+            118,
+            133
           ],
           "slot_index": 2
         }
@@ -1804,8 +1719,8 @@
       "id": 71,
       "type": "TextGenerate",
       "pos": [
-        1480,
-        1040
+        2570,
+        1802
       ],
       "size": [
         420,
@@ -1860,8 +1775,8 @@
       "id": 72,
       "type": "PreviewAny",
       "pos": [
-        1480,
-        1320
+        3050,
+        1802
       ],
       "size": [
         360,
@@ -1888,8 +1803,8 @@
       "id": 73,
       "type": "PreviewAny",
       "pos": [
-        3880,
-        940
+        4850,
+        1802
       ],
       "size": [
         320,
@@ -1916,8 +1831,8 @@
       "id": 74,
       "type": "PreviewAny",
       "pos": [
-        3880,
-        1080
+        3530,
+        786
       ],
       "size": [
         320,
@@ -1942,10 +1857,10 @@
     },
     {
       "id": 62,
-      "type": "PetMatchColors",
+      "type": "PetMatchColorsSafe",
       "pos": [
-        2320,
-        940
+        2190,
+        1802
       ],
       "size": [
         320,
@@ -1989,7 +1904,7 @@
       ],
       "title": "Цвета шерсти — как на фото",
       "properties": {
-        "Node name for S&R": "PetMatchColors",
+        "Node name for S&R": "PetMatchColorsSafe",
         "aux_id": "konstgames24/comfyui-pet-portrait-v2"
       },
       "widgets_values": [
@@ -2002,8 +1917,8 @@
       "id": 29,
       "type": "PreviewImage",
       "pos": [
-        2320,
-        60
+        1830,
+        1802
       ],
       "size": [
         300,
@@ -2030,8 +1945,8 @@
       "id": 54,
       "type": "PreviewImage",
       "pos": [
-        2320,
-        510
+        3930,
+        1802
       ],
       "size": [
         300,
@@ -2058,8 +1973,8 @@
       "id": 39,
       "type": "CheckpointLoaderSimple",
       "pos": [
-        2700,
-        60
+        30,
+        726
       ],
       "size": [
         340,
@@ -2109,8 +2024,8 @@
       "id": 40,
       "type": "CLIPTextEncode",
       "pos": [
-        2700,
-        200
+        2190,
+        2998
       ],
       "size": [
         340,
@@ -2148,8 +2063,8 @@
       "id": 41,
       "type": "CLIPTextEncode",
       "pos": [
-        2700,
-        440
+        2190,
+        3278
       ],
       "size": [
         340,
@@ -2187,8 +2102,8 @@
       "id": 42,
       "type": "ImageScaleBy",
       "pos": [
-        3080,
-        60
+        30,
+        2868
       ],
       "size": [
         260,
@@ -2228,8 +2143,8 @@
       "id": 43,
       "type": "VAEEncode",
       "pos": [
-        3080,
-        190
+        510,
+        2868
       ],
       "size": [
         260,
@@ -2270,8 +2185,8 @@
       "id": 58,
       "type": "TextGenerate",
       "pos": [
-        2220,
-        680
+        30,
+        3038
       ],
       "size": [
         420,
@@ -2314,7 +2229,7 @@
       },
       "widgets_values": [
         "Find the face of every animal in this image: the eyes, the nose and the mouth. Output only JSON, a list with one \"bbox_2d\": [x1, y1, x2, y2] per face",
-        200,
+        300,
         "off",
         false,
         true,
@@ -2325,8 +2240,8 @@
       "id": 59,
       "type": "PetFaceMask",
       "pos": [
-        2700,
-        680
+        510,
+        3098
       ],
       "size": [
         340,
@@ -2373,8 +2288,8 @@
       "id": 60,
       "type": "DifferentialDiffusion",
       "pos": [
-        2700,
-        880
+        2190,
+        3558
       ],
       "size": [
         340,
@@ -2412,8 +2327,8 @@
       "id": 61,
       "type": "SetLatentNoiseMask",
       "pos": [
-        3080,
-        680
+        2190,
+        2868
       ],
       "size": [
         260,
@@ -2454,8 +2369,8 @@
       "id": 44,
       "type": "KSampler",
       "pos": [
-        3080,
-        380
+        2590,
+        2868
       ],
       "size": [
         300,
@@ -2515,8 +2430,8 @@
       "id": 45,
       "type": "VAEDecode",
       "pos": [
-        3420,
-        60
+        2950,
+        2868
       ],
       "size": [
         260,
@@ -2542,7 +2457,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            96
+            144
           ],
           "slot_index": 0
         }
@@ -2557,8 +2472,8 @@
       "id": 68,
       "type": "TextGenerate",
       "pos": [
-        3420,
-        700
+        3050,
+        1226
       ],
       "size": [
         420,
@@ -2613,8 +2528,8 @@
       "id": 69,
       "type": "TextGenerate",
       "pos": [
-        3420,
-        960
+        4370,
+        1802
       ],
       "size": [
         420,
@@ -2658,7 +2573,7 @@
       },
       "widgets_values": [
         "Find the nose of every animal in this image together with the mouth just below it. Output only JSON, a list with one \"bbox_2d\": [x1, y1, x2, y2] per animal",
-        200,
+        300,
         "off",
         false,
         true,
@@ -2667,10 +2582,10 @@
     },
     {
       "id": 70,
-      "type": "PetTransferSpots",
+      "type": "PetTransferSpotsSafe",
       "pos": [
-        3880,
-        700
+        4850,
+        2002
       ],
       "size": [
         320,
@@ -2715,7 +2630,7 @@
       ],
       "title": "Пятнышки на носу — с фото",
       "properties": {
-        "Node name for S&R": "PetTransferSpots",
+        "Node name for S&R": "PetTransferSpotsSafe",
         "aux_id": "konstgames24/comfyui-pet-portrait-v2"
       },
       "widgets_values": [
@@ -2730,8 +2645,8 @@
       "id": 30,
       "type": "SaveImage",
       "pos": [
-        3720,
-        60
+        4010,
+        2868
       ],
       "size": [
         420,
@@ -2744,7 +2659,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 96
+          "link": 134
         }
       ],
       "outputs": [],
@@ -2760,8 +2675,8 @@
       "id": 85,
       "type": "RemoveBackground",
       "pos": [
-        2200,
-        2400
+        890,
+        466
       ],
       "size": [
         260,
@@ -2787,7 +2702,8 @@
           "name": "MASK",
           "type": "MASK",
           "links": [
-            100
+            100,
+            130
           ],
           "slot_index": 0
         }
@@ -2802,8 +2718,8 @@
       "id": 86,
       "type": "ImageCropToMask",
       "pos": [
-        2200,
-        2490
+        1370,
+        606
       ],
       "size": [
         300,
@@ -2851,8 +2767,8 @@
       "id": 87,
       "type": "TextGenerate",
       "pos": [
-        2540,
-        2400
+        1810,
+        86
       ],
       "size": [
         420,
@@ -2895,7 +2811,7 @@
       },
       "widgets_values": [
         "Point to the eyes and the nose of every animal in this image. For each animal output three points: its left eye, its right eye and the tip of its nose. Output only JSON, a list of entries, each with \"point_2d\": [x, y] and \"label\" such as \"animal 1 left eye\", \"animal 1 right eye\", \"animal 1 nose\"",
-        400,
+        700,
         "off",
         false,
         true,
@@ -2906,8 +2822,8 @@
       "id": 75,
       "type": "TextGenerate",
       "pos": [
-        2200,
-        2000
+        5230,
+        1802
       ],
       "size": [
         420,
@@ -2950,7 +2866,7 @@
       },
       "widgets_values": [
         "Point to the eyes and the nose of every animal in this image. For each animal output three points: its left eye, its right eye and the tip of its nose. Output only JSON, a list of entries, each with \"point_2d\": [x, y] and \"label\" such as \"animal 1 left eye\", \"animal 1 right eye\", \"animal 1 nose\"",
-        400,
+        700,
         "off",
         false,
         true,
@@ -2961,8 +2877,8 @@
       "id": 76,
       "type": "PetFeatureMatch",
       "pos": [
-        2200,
-        1300
+        5710,
+        1802
       ],
       "size": [
         340,
@@ -3062,8 +2978,8 @@
       "id": 81,
       "type": "PetFeatureUncrop",
       "pos": [
-        2580,
-        1300
+        6110,
+        2422
       ],
       "size": [
         260,
@@ -3124,8 +3040,8 @@
       "id": 88,
       "type": "PetStrengthMerge",
       "pos": [
-        2580,
-        1450
+        910,
+        2868
       ],
       "size": [
         260,
@@ -3170,8 +3086,8 @@
       "id": 94,
       "type": "ThresholdMask",
       "pos": [
-        3200,
-        1750
+        6110,
+        2612
       ],
       "size": [
         260,
@@ -3193,7 +3109,10 @@
           "type": "MASK",
           "links": [
             117,
-            119
+            119,
+            132,
+            136,
+            137
           ],
           "slot_index": 0
         }
@@ -3211,8 +3130,8 @@
       "id": 95,
       "type": "PetFlattenBackground",
       "pos": [
-        3200,
-        1840
+        7070,
+        1802
       ],
       "size": [
         260,
@@ -3266,8 +3185,8 @@
       "id": 89,
       "type": "GrowMask",
       "pos": [
-        2900,
-        1750
+        30,
+        3378
       ],
       "size": [
         260,
@@ -3307,8 +3226,8 @@
       "id": 90,
       "type": "MaskToImage",
       "pos": [
-        2900,
-        1870
+        510,
+        3338
       ],
       "size": [
         260,
@@ -3344,8 +3263,8 @@
       "id": 91,
       "type": "ImageScaleBy",
       "pos": [
-        2900,
-        1950
+        910,
+        3038
       ],
       "size": [
         260,
@@ -3384,8 +3303,8 @@
       "id": 96,
       "type": "ImageBlur",
       "pos": [
-        3200,
-        2040
+        1230,
+        2868
       ],
       "size": [
         260,
@@ -3424,8 +3343,8 @@
       "id": 92,
       "type": "ImageToMask",
       "pos": [
-        2900,
-        2070
+        1550,
+        2868
       ],
       "size": [
         260,
@@ -3463,8 +3382,8 @@
       "id": 93,
       "type": "MaskComposite",
       "pos": [
-        2900,
-        2160
+        1870,
+        2868
       ],
       "size": [
         260,
@@ -3510,8 +3429,8 @@
       "id": 82,
       "type": "PreviewImage",
       "pos": [
-        2200,
-        2750
+        6110,
+        1802
       ],
       "size": [
         900,
@@ -3538,8 +3457,8 @@
       "id": 83,
       "type": "PreviewAny",
       "pos": [
-        2580,
-        1600
+        6110,
+        2182
       ],
       "size": [
         300,
@@ -3566,8 +3485,8 @@
       "id": 84,
       "type": "PreviewImage",
       "pos": [
-        2900,
-        1300
+        7390,
+        1802
       ],
       "size": [
         300,
@@ -3589,6 +3508,400 @@
         "Node name for S&R": "PreviewImage"
       },
       "widgets_values": []
+    },
+    {
+      "id": 97,
+      "type": "PetFlattenBackground",
+      "pos": [
+        3630,
+        2868
+      ],
+      "size": [
+        320,
+        170
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 147
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 132
+        },
+        {
+          "name": "canvas",
+          "type": "IMAGE",
+          "link": 133
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            134
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Ровный фон после SDXL: от 2 px за кромкой",
+      "properties": {
+        "Node name for S&R": "PetFlattenBackground",
+        "aux_id": "konstgames24/comfyui-pet-portrait-v2"
+      },
+      "widgets_values": [
+        2,
+        2,
+        0
+      ],
+      "color": "#322",
+      "order": 81
+    },
+    {
+      "id": 98,
+      "type": "GrowMask",
+      "pos": [
+        30,
+        3548
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 136
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            138
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кромка: маска животных минус 12 px",
+      "properties": {
+        "Node name for S&R": "GrowMask"
+      },
+      "widgets_values": [
+        -12,
+        true
+      ],
+      "color": "#322",
+      "order": 82
+    },
+    {
+      "id": 99,
+      "type": "MaskComposite",
+      "pos": [
+        510,
+        3468
+      ],
+      "size": [
+        260,
+        130
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 137
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 138
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            139
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кромка: кольцо 12 px у контура",
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "color": "#322",
+      "order": 83
+    },
+    {
+      "id": 100,
+      "type": "MaskToImage",
+      "pos": [
+        910,
+        3208
+      ],
+      "size": [
+        260,
+        50
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 139
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            140
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кольцо -> картинка",
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "widgets_values": [],
+      "color": "#322",
+      "order": 84
+    },
+    {
+      "id": 101,
+      "type": "ImageScaleBy",
+      "pos": [
+        1230,
+        3038
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 140
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            141
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кольцо x1.5",
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "bilinear",
+        1.5
+      ],
+      "color": "#322",
+      "order": 85
+    },
+    {
+      "id": 102,
+      "type": "ImageBlur",
+      "pos": [
+        1550,
+        3008
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 141
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            142
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Мягкое кольцо",
+      "properties": {
+        "Node name for S&R": "ImageBlur"
+      },
+      "widgets_values": [
+        4,
+        2.0
+      ],
+      "color": "#322",
+      "order": 86
+    },
+    {
+      "id": 103,
+      "type": "ImageToMask",
+      "pos": [
+        1870,
+        3078
+      ],
+      "size": [
+        260,
+        60
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 142
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            146
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Кольцо -> маска",
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "color": "#322",
+      "order": 87
+    },
+    {
+      "id": 104,
+      "type": "ImageScaleBy",
+      "pos": [
+        2950,
+        3098
+      ],
+      "size": [
+        260,
+        90
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 143
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            145
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Компоновка x1.5 (чёткая кромка)",
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "lanczos",
+        1.5
+      ],
+      "color": "#322",
+      "order": 88
+    },
+    {
+      "id": 105,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        3270,
+        2868
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 144
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 145
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 146
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            147
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Чёткая кромка из компоновки поверх SDXL",
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "color": "#322",
+      "order": 89
     }
   ],
   "links": [
@@ -3695,22 +4008,6 @@
       52,
       0,
       "STRING"
-    ],
-    [
-      14,
-      56,
-      0,
-      27,
-      0,
-      "IMAGE"
-    ],
-    [
-      15,
-      6,
-      0,
-      27,
-      1,
-      "MASK"
     ],
     [
       16,
@@ -3833,22 +4130,6 @@
       "CONDITIONING"
     ],
     [
-      31,
-      17,
-      0,
-      18,
-      0,
-      "CONDITIONING"
-    ],
-    [
-      32,
-      15,
-      0,
-      18,
-      1,
-      "LATENT"
-    ],
-    [
       33,
       51,
       0,
@@ -3913,22 +4194,6 @@
       "LATENT"
     ],
     [
-      41,
-      18,
-      0,
-      67,
-      0,
-      "CONDITIONING"
-    ],
-    [
-      42,
-      65,
-      0,
-      67,
-      1,
-      "LATENT"
-    ],
-    [
       43,
       1,
       0,
@@ -3942,14 +4207,6 @@
       0,
       19,
       1,
-      "CONDITIONING"
-    ],
-    [
-      45,
-      67,
-      0,
-      19,
-      2,
       "CONDITIONING"
     ],
     [
@@ -4353,14 +4610,6 @@
       "STRING"
     ],
     [
-      96,
-      45,
-      0,
-      30,
-      0,
-      "IMAGE"
-    ],
-    [
       97,
       4,
       0,
@@ -4615,17 +4864,161 @@
       84,
       0,
       "IMAGE"
+    ],
+    [
+      129,
+      5,
+      0,
+      27,
+      0,
+      "IMAGE"
+    ],
+    [
+      130,
+      85,
+      0,
+      27,
+      1,
+      "MASK"
+    ],
+    [
+      132,
+      94,
+      0,
+      97,
+      1,
+      "MASK"
+    ],
+    [
+      133,
+      28,
+      2,
+      97,
+      2,
+      "IMAGE"
+    ],
+    [
+      134,
+      97,
+      0,
+      30,
+      0,
+      "IMAGE"
+    ],
+    [
+      135,
+      17,
+      0,
+      19,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      136,
+      94,
+      0,
+      98,
+      0,
+      "MASK"
+    ],
+    [
+      137,
+      94,
+      0,
+      99,
+      0,
+      "MASK"
+    ],
+    [
+      138,
+      98,
+      0,
+      99,
+      1,
+      "MASK"
+    ],
+    [
+      139,
+      99,
+      0,
+      100,
+      0,
+      "MASK"
+    ],
+    [
+      140,
+      100,
+      0,
+      101,
+      0,
+      "IMAGE"
+    ],
+    [
+      141,
+      101,
+      0,
+      102,
+      0,
+      "IMAGE"
+    ],
+    [
+      142,
+      102,
+      0,
+      103,
+      0,
+      "IMAGE"
+    ],
+    [
+      143,
+      28,
+      0,
+      104,
+      0,
+      "IMAGE"
+    ],
+    [
+      144,
+      45,
+      0,
+      105,
+      0,
+      "IMAGE"
+    ],
+    [
+      145,
+      104,
+      0,
+      105,
+      1,
+      "IMAGE"
+    ],
+    [
+      146,
+      103,
+      0,
+      105,
+      2,
+      "MASK"
+    ],
+    [
+      147,
+      105,
+      0,
+      97,
+      0,
+      "IMAGE"
     ]
   ],
   "groups": [
     {
       "id": 1,
-      "title": "1. Модели",
+      "title": "0. Модели",
       "bounding": [
-        20,
-        -10,
-        380,
-        530
+        0,
+        0,
+        400,
+        1046
       ],
       "color": "#3f789e",
       "font_size": 24,
@@ -4633,12 +5026,12 @@
     },
     {
       "id": 2,
-      "title": "2. Фото -> вырезанное животное",
+      "title": "1. Фото: все животные, общий цвет фона",
       "bounding": [
-        400,
-        -10,
-        1040,
-        430
+        480,
+        0,
+        1780,
+        1056
       ],
       "color": "#b06634",
       "font_size": 24,
@@ -4646,79 +5039,66 @@
     },
     {
       "id": 3,
-      "title": "3. Промпт и цвет фона",
+      "title": "2. Каждое животное: вырезка, описание, промпт",
       "bounding": [
-        20,
-        530,
-        1040,
-        720
+        2340,
+        0,
+        3020,
+        1636
       ],
       "color": "#8A8",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 7,
-      "title": "Описание животного и поиск всех животных (Qwen3-VL)",
-      "bounding": [
-        20,
-        1260,
-        1240,
-        820
-      ],
-      "color": "#a1309b",
-      "font_size": 24,
-      "flags": {}
-    },
-    {
       "id": 4,
-      "title": "4. Новый портрет по референсу (FLUX.2 klein)",
+      "title": "3. Каждое животное: портрет FLUX.2 klein, цвета шерсти",
       "bounding": [
-        1100,
-        420,
-        850,
-        730
+        0,
+        1716,
+        3440,
+        906
       ],
-      "color": "#a1309b",
+      "color": "#88A",
       "font_size": 24,
       "flags": {}
     },
     {
       "id": 5,
-      "title": "5. Компоновка с отступами (эксперимент)",
+      "title": "4. Компоновка: каждое животное на нижнем крае",
       "bounding": [
-        1940,
-        -10,
+        3520,
+        1716,
         740,
-        920
+        516
       ],
-      "color": "#b58b2a",
+      "color": "#a1309b",
       "font_size": 24,
       "flags": {}
     },
     {
       "id": 6,
-      "title": "6. Выраженная живописная фактура (морда бережнее), ровный фон, сохранение",
+      "title": "5. Сходство с фото: веснушки, потерянные черты, ровный фон",
       "bounding": [
-        2200,
-        -10,
-        1960,
-        960
+        4340,
+        1716,
+        3380,
+        986
       ],
-      "color": "#3f789e",
+      "color": "#8AA",
       "font_size": 24,
       "flags": {}
     },
     {
-      "id": 8,
-      "title": "5b. ЭКСПЕРИМЕНТ v2: черты фото до SDXL (SDXL — последний шаг)",
+      "id": 7,
+      "title": "6. SDXL — живописный проход (последний шаг), сохранение",
       "bounding": [
-        2180,
-        1230,
-        1340,
-        1880
+        0,
+        2782,
+        4460,
+        886
       ],
-      "color": "#a1309b",
+      "color": "#b58b2a",
       "font_size": 24,
       "flags": {}
     }
@@ -4726,10 +5106,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.6,
+      "scale": 0.45,
       "offset": [
-        40,
-        40
+        60,
+        60
       ]
     }
   },

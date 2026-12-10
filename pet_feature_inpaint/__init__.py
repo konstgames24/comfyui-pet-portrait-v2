@@ -3,8 +3,12 @@ Pet Feature Match - aligns the photo to the painted portrait (keypoint trackers,
     patch features), finds features of the photo that the painting lost and pastes them in;
 Pet Feature Uncrop - puts the repainted head crop back into the portrait;
 Pet Likeness Score - DINOv2 / CLIP similarity of the painted head and the photo head;
-Pet Grounded Layout (grounded.py) - one or several animals, each bust always starts at the bottom edge.
-The work is done in featcore.py, reloaded on every run (experiment: edit and re-queue, no restart)."""
+Pet Grounded Layout (grounded.py) - one or several animals, each bust always starts at the bottom edge;
+Pet Transfer Spots (safe group pairing) (spots.py) - nose freckles, a group is only changed when every
+    animal's nose was found exactly once.
+The work is done in featcore.py. With the environment variable PET_FEAT_DEV=1 it is reloaded on every
+run (lab: edit featcore.py and re-queue, no restart); otherwise it is loaded once, so the DINOv2 / CLIP /
+RAFT models it caches stay in memory between runs."""
 import importlib
 import json
 import os
@@ -14,13 +18,16 @@ import torch
 from . import featcore
 
 _CORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "featcore.py")
+_DEV = os.environ.get("PET_FEAT_DEV", "").strip() not in ("", "0")
 
 
 def _core():
+    """featcore; in dev mode reloaded first (a reload also empties its model cache featcore._M)."""
     global featcore
-    from . import transforms
-    importlib.reload(transforms)
-    featcore = importlib.reload(featcore)
+    if _DEV:
+        from . import transforms
+        importlib.reload(transforms)
+        featcore = importlib.reload(featcore)
     return featcore
 
 
@@ -67,7 +74,7 @@ class PetFeatureMatch:
 
     @classmethod
     def IS_CHANGED(cls, **kw):
-        return os.path.getmtime(_CORE)
+        return os.path.getmtime(_CORE) if _DEV else ""  # dev: an edited featcore.py re-runs the node
 
     def run(self, painting, photo, painting_head, photo_head, method, compare, sensitivity, max_area, size,
             min_aligned=0.75, transform="legacy", init="none"):
@@ -99,7 +106,8 @@ class PetFeatureUncrop:
         regions = json.loads(region)
         if isinstance(regions, dict):
             regions = [regions]
-        out = _nchw(painting)
+        src = _nchw(painting)
+        out = src
         full = torch.zeros_like(out[:, :1])  # where the crops changed the portrait (full frame)
         X = patch.permute(0, 3, 1, 2).float().cpu()
         M = (mask if mask.dim() == 3 else mask[:, 0]).float().cpu()[:, None]
@@ -107,7 +115,10 @@ class PetFeatureUncrop:
             M = torch.nn.functional.interpolate(M, size=X.shape[2:], mode="bilinear", align_corners=False)
         for i, r in enumerate(regions):  # one head crop per animal
             reg = (r["cx"], r["cy"], r["side"])
-            out = fc.uncrop(out, X[i:i + 1], M[i:i + 1], reg)
+            # only the change goes back (the crop of the unedited portrait is the base), so pixels the
+            # paste did not touch stay exactly as painted instead of coming back resampled twice
+            base = fc.crop(src, reg, X.shape[-1])
+            out = fc.uncrop_delta(out, X[i:i + 1], base, M[i:i + 1], reg)
             full = fc.uncrop(full, torch.ones_like(M[i:i + 1]), M[i:i + 1], reg)
         return (_nhwc(out, painting), full[:, 0].clamp(0, 1).to(painting.device))
 
@@ -150,7 +161,7 @@ class PetLikenessScore:
 
     @classmethod
     def IS_CHANGED(cls, **kw):
-        return os.path.getmtime(_CORE)
+        return os.path.getmtime(_CORE) if _DEV else ""
 
     def run(self, painting, photo, painting_head, photo_head, label):
         fc = _core()
@@ -161,11 +172,16 @@ class PetLikenessScore:
 
 
 from .grounded import PetGroundedLayout  # noqa: E402
+from .spots import PetTransferSpotsSafe  # noqa: E402
+from .colors import PetMatchColorsSafe  # noqa: E402
 
 NODE_CLASS_MAPPINGS = {"PetFeatureMatch": PetFeatureMatch, "PetFeatureUncrop": PetFeatureUncrop,
                        "PetLikenessScore": PetLikenessScore, "PetStrengthMerge": PetStrengthMerge,
-                       "PetGroundedLayout": PetGroundedLayout}
+                       "PetGroundedLayout": PetGroundedLayout, "PetTransferSpotsSafe": PetTransferSpotsSafe,
+                       "PetMatchColorsSafe": PetMatchColorsSafe}
 NODE_DISPLAY_NAME_MAPPINGS = {"PetGroundedLayout": "Pet Grounded Layout (bust always on the bottom edge)",
+                              "PetTransferSpotsSafe": "Pet Transfer Spots (safe group pairing)",
+                              "PetMatchColorsSafe": "Pet Match Colors (robust: accessories cannot recolour)",
                               "PetFeatureMatch": "Pet Feature Match (experimental)",
                               "PetFeatureUncrop": "Pet Feature Uncrop (experimental)",
                               "PetStrengthMerge": "Pet Strength Merge (experimental)",

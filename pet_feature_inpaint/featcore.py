@@ -313,6 +313,26 @@ def uncrop(full, patch, mask, region):
     return out
 
 
+def uncrop_delta(full, patch, base, mask, region):
+    """Put an edited crop back as a change: full + mask * (patch - base), base being the crop of full the
+    patch was edited from. Where the patch is unchanged the portrait keeps its own pixels exactly; uncrop()
+    would put back the crop itself there, resampled twice (portrait -> crop -> portrait), i.e. blurred."""
+    cx, cy, side = region
+    H, W = full.shape[2:]
+    xa, xb = max(0, int(math.floor(cx - side / 2))), min(W, int(math.ceil(cx + side / 2)) + 1)
+    ya, yb = max(0, int(math.floor(cy - side / 2))), min(H, int(math.ceil(cy + side / 2)) + 1)
+    if xb <= xa or yb <= ya:
+        return full
+    X = (torch.arange(xa, xb, dtype=full.dtype, device=full.device) - cx) / (side / 2)
+    Y = (torch.arange(ya, yb, dtype=full.dtype, device=full.device) - cy) / (side / 2)
+    g = torch.stack(torch.meshgrid(Y, X, indexing="ij")[::-1], -1)[None]
+    s = lambda t: F.grid_sample(t, g.expand(t.shape[0], -1, -1, -1), mode="bilinear", padding_mode="zeros",  # noqa: E731
+                                align_corners=True)
+    out = full.clone()
+    out[:, :, ya:yb, xa:xb] = (full[:, :, ya:yb, xa:xb] + s(patch - base) * s(mask)).clamp(0, 1)
+    return out
+
+
 def ident_grid(n, dev):
     u = torch.linspace(-1, 1, n, device=dev)
     return torch.stack(torch.meshgrid(u, u, indexing="ij")[::-1], -1)[None]  # (1, n, n, 2) x,y
@@ -347,6 +367,43 @@ def dilate(x, r):
 
 def erode(x, r):
     return 1 - dilate(1 - x, r)
+
+
+# The head crop is a square around the face; the animal usually goes on past its border (chest, ears).
+# A mask that is still > 0 on that border is cut there by a straight line, and the SDXL pass then paints
+# a visible edge across the fur (r31, r35 on RunComfy, 30 Nov 2026). So features are looked for only
+# DETECT_MARGIN inside the border, and every output mask fades to 0 over EDGE_MARGIN before it.
+DETECT_MARGIN = 0.14  # share of the crop side
+EDGE_MARGIN = 0.08
+# A photo feature is pasted only if the aligned photo keeps at least this share of the painting's fine
+# detail where it goes: a small or soft head on the photo, magnified to the portrait, is a blurry smear
+# that SDXL cannot repaint into brushwork. Measured on RunComfy, 30 Nov 2026 (detail ratio / photo pixels
+# per portrait pixel): r31 0.25 / 0.31 and 0.19 / 0.28, r35 0.13 / 0.33 and 0.58 / 0.56 - every one of
+# these pastes looked worse than the portrait without it, the last one too (grey blurry blobs on the ruff).
+# No helpful paste has been measured yet: re-check with `head_detail_ratio` from the report on sharp photos.
+MIN_DETAIL = 0.7
+
+
+def edge_window(n, margin):
+    """(1, 1, n, n): 0 on the crop border, 1 from margin * n inside it on (smoothstep in between)."""
+    u = torch.arange(n, dtype=torch.float32)
+    r = (torch.minimum(u, n - 1 - u) / max(1.0, margin * n)).clamp(0, 1)
+    r = r * r * (3 - 2 * r)
+    return (r[:, None] * r[None, :])[None, None]
+
+
+def inner(n, margin):
+    """(1, 1, n, n) bool: further than margin * n from the crop border."""
+    u = torch.arange(n, dtype=torch.float32)
+    k = torch.minimum(u, n - 1 - u) >= margin * n
+    return (k[:, None] & k[None, :])[None, None]
+
+
+def detail(x, m, s):
+    """Mean fine detail of x under the soft mask m (NCHW): |lightness - lightness blurred by s px|."""
+    g = _gray(x)
+    hf = (g - blur(g, s)).abs()
+    return float((hf * m).sum() / m.sum().clamp(min=1e-6))
 
 
 # ------------------------------------------------------------------ models
@@ -713,10 +770,11 @@ def analyse(painting, photo, painting_box, photo_box, method="dinov2+raft", comp
             sensitivity=2.0, max_area=0.18, min_blob=0.002, pad=0.15, out_size=1024, work=512, sem_res=644,
             restrict_box=None, min_inliers=0.55, min_flow=0.35, min_aligned=0.75,
             painting_others=(), photo_others=(), transform="legacy", painting_lm=None, photo_lm=None,
-            init="none", max_lm_resid=6.0):
+            init="none", max_lm_resid=6.0, min_detail=MIN_DETAIL):
     """painting, photo: NCHW 0..1 (CPU). Returns dict with crops, mask, debug image, report.
     *_others: face boxes of the other animals in the same image, cut out of the comparison.
-    transform: geometric model fitted to the matches, see fit_transform / TRANSFORMS."""
+    transform: geometric model fitted to the matches, see fit_transform / TRANSFORMS.
+    min_detail: the photo feature is pasted only if it keeps this share of the painting's fine detail."""
     painting_box = painting_box or fallback_box(painting)
     photo_box = photo_box or fallback_box(photo)
     P_reg, Q_reg = region_of(painting_box, pad), region_of(photo_box, pad)
@@ -847,6 +905,7 @@ def analyse(painting, photo, painting_box, photo_box, method="dinov2+raft", comp
     if why:
         rep["skipped"] = "pose differs: " + ", ".join(why)
         region = region & False
+    region = region & inner(work, DETECT_MARGIN)  # nothing is looked for near the crop border
     s = work / 256  # fine enough for nose freckles
     La, Lb = _lab(blur(Pc, s)), _lab(blur(Qw, s))
     # lighting is not a feature: compare lightness only above the scale of shading
@@ -872,13 +931,24 @@ def analyse(painting, photo, painting_box, photo_box, method="dinov2+raft", comp
         r = max(1, int(work / 128))
         return dilate(erode(dilate(m, r // 2), r), r // 2 + r) * region.float()
 
+    share = lambda m: float(m.sum() / region.float().sum().clamp(min=1))  # noqa: E731
     mask = clean((score > sensitivity).float())
-    area = float(mask.sum() / region.float().sum().clamp(min=1))
+    area = share(mask)
     if area > max_area and region.any():  # keep only the strongest disagreements
         v = score[region].float()
-        t = torch.quantile(v[torch.randperm(len(v))[:200000]], 1 - max_area)
-        mask = clean((score > max(t.item(), sensitivity)).float())
-        area = float(mask.sum() / region.float().sum().clamp(min=1))
+        v = v[torch.randperm(len(v), generator=torch.Generator().manual_seed(0))[:200000]]
+        q = max_area
+        for _ in range(8):  # clean() grows the blobs, so the quantile alone overshoots (r31: 0.25 for 0.12)
+            t = torch.quantile(v, 1 - q).item()
+            mask = clean((score > max(t, sensitivity)).float())
+            area = share(mask)
+            if area <= max_area:
+                break
+            q *= 0.7
+        if area > max_area:
+            rep["dropped"] = "mask %.3f > max_area %.2f" % (area, max_area)
+            mask.zero_()
+            area = 0.0
     if area < min_blob:
         mask.zero_()
         area = 0.0
@@ -906,6 +976,26 @@ def analyse(painting, photo, painting_box, photo_box, method="dinov2+raft", comp
     own_o = dilate(F.interpolate(ownP, size=(out_size, out_size), mode="bilinear", align_corners=False), out_size / 64)
     inpaint_mask = inpaint_mask * blur(own_o, out_size / 128)
     soft = soft * own_o
+    # the crop border cuts the animal: both masks reach 0 before it, so no straight edge is pasted / repainted
+    win = edge_window(out_size, EDGE_MARGIN)
+    soft, inpaint_mask = soft * win, inpaint_mask * win
+    # photo pixels per portrait pixel at the head (< 1: the photo is magnified, so it is softer)
+    gq = A0(grid_o)
+    step = float((gq[:, :, 1:] - gq[:, :, :-1]).norm(dim=-1).mean()) * qside / 2
+    rep["photo_scale"] = round(step / (P_reg[2] / (out_size - 1)), 3)
+    s_ = out_size / 341
+    head = (F.interpolate(fgP, size=(out_size, out_size), mode="bilinear", align_corners=False) * win > 0.5).float()
+    if head.sum() > 100:  # for calibration: logged for every head, pasted or not
+        rep["head_detail_ratio"] = round(detail(Qw_o, head, s_) / max(detail(Pc_o, head, s_), 1e-6), 3)
+    sel = (soft > 0.5).float()
+    if rep["mask_area"] > 0 and sel.sum() > 100:  # do no harm: a blurry photo patch is not pasted
+        ratio = detail(Qa, sel, s_) / max(detail(Pc_o, sel, s_), 1e-6)
+        rep["detail_ratio"] = round(ratio, 3)
+        if ratio < min_detail:
+            rep["skipped"] = "photo blurrier than the painting: detail %.2f < %.2f" % (ratio, min_detail)
+            mask, hard = mask * 0, hard * 0
+            soft, inpaint_mask = soft * 0, inpaint_mask * 0
+            rep["mask_area"] = 0.0
     pasted = Pc_o * (1 - soft) + Qa * soft
 
     # --- debug strip

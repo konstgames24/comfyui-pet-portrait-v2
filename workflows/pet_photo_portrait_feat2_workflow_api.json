@@ -201,17 +201,17 @@
       "height": 1120,
       "seed": 0,
       "image": [
-        "56",
+        "5",
         0
       ],
       "mask": [
-        "6",
+        "85",
         0
       ]
     },
     "class_type": "PetPastelPalette",
     "_meta": {
-      "title": "Цвет фона: палитра из 24 пастельных тонов"
+      "title": "Цвет фона: один на всё фото (24 пастельных тона)"
     }
   },
   "32": {
@@ -225,7 +225,7 @@
   },
   "10": {
     "inputs": {
-      "value": "Keep its species, breed, anatomy, ear shape, coat colors, fur pattern, markings, eye color and facial features exactly as in the reference image. Portrait composition: only the head and the upper chest, the animal faces the viewer frontally and looks directly into the camera with direct eye contact, symmetrical calm pose, perfectly centered horizontally, the muzzle and eyes are the focal point. Empty background above the ears. The chest fills the bottom of the picture and continues past the bottom edge, cropped by the frame, with no fade-out and no vignette at the bottom; the body does not touch the left and right edges. Background: a perfectly flat, smooth, uniform solid"
+      "value": "Keep its species, breed, anatomy, ear shape, coat colors, fur pattern, markings, eye color and facial features exactly as in the reference image. Paint only the animal itself: no collar, no harness, no bandana, no scarf, no tag, no leash, no hat, no clothes and no other accessories, even if the reference image shows them. Portrait composition: only the head and the upper chest, the animal faces the viewer frontally and looks directly into the camera with direct eye contact, symmetrical calm pose, perfectly centered horizontally, the muzzle and eyes are the focal point. Empty background above the ears. The chest fills the bottom of the picture and continues past the bottom edge, cropped by the frame, with no fade-out and no vignette at the bottom; the body does not touch the left and right edges. Background: a perfectly flat, smooth, uniform solid"
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
@@ -369,22 +369,6 @@
       "title": "Пустой негатив"
     }
   },
-  "18": {
-    "inputs": {
-      "conditioning": [
-        "17",
-        0
-      ],
-      "latent": [
-        "15",
-        0
-      ]
-    },
-    "class_type": "ReferenceLatent",
-    "_meta": {
-      "title": "Референс (негатив)"
-    }
-  },
   "63": {
     "inputs": {
       "prompt": "Find the head of the main animal in this image, from the tips of the ears to the bottom of the chin. Output only its bounding box as JSON: \"bbox_2d\": [x1, y1, x2, y2]",
@@ -457,22 +441,6 @@
       "title": "+ морда (позитив)"
     }
   },
-  "67": {
-    "inputs": {
-      "conditioning": [
-        "18",
-        0
-      ],
-      "latent": [
-        "65",
-        0
-      ]
-    },
-    "class_type": "ReferenceLatent",
-    "_meta": {
-      "title": "+ морда (негатив)"
-    }
-  },
   "19": {
     "inputs": {
       "cfg": 1.0,
@@ -485,7 +453,7 @@
         0
       ],
       "negative": [
-        "67",
+        "17",
         0
       ]
     },
@@ -707,7 +675,7 @@
         0
       ]
     },
-    "class_type": "PetMatchColors",
+    "class_type": "PetMatchColorsSafe",
     "_meta": {
       "title": "Цвета шерсти — как на фото"
     }
@@ -804,7 +772,7 @@
   "58": {
     "inputs": {
       "prompt": "Find the face of every animal in this image: the eyes, the nose and the mouth. Output only JSON, a list with one \"bbox_2d\": [x1, y1, x2, y2] per face",
-      "max_length": 200,
+      "max_length": 300,
       "sampling_mode": "off",
       "thinking": false,
       "use_default_template": true,
@@ -942,7 +910,7 @@
   "69": {
     "inputs": {
       "prompt": "Find the nose of every animal in this image together with the mouth just below it. Output only JSON, a list with one \"bbox_2d\": [x1, y1, x2, y2] per animal",
-      "max_length": 200,
+      "max_length": 300,
       "sampling_mode": "off",
       "thinking": false,
       "use_default_template": true,
@@ -984,7 +952,7 @@
         0
       ]
     },
-    "class_type": "PetTransferSpots",
+    "class_type": "PetTransferSpotsSafe",
     "_meta": {
       "title": "Пятнышки на носу — с фото"
     }
@@ -993,7 +961,7 @@
     "inputs": {
       "filename_prefix": "pet_photo_portrait_feat2/portrait",
       "images": [
-        "45",
+        "97",
         0
       ]
     },
@@ -1042,7 +1010,7 @@
   "87": {
     "inputs": {
       "prompt": "Point to the eyes and the nose of every animal in this image. For each animal output three points: its left eye, its right eye and the tip of its nose. Output only JSON, a list of entries, each with \"point_2d\": [x, y] and \"label\" such as \"animal 1 left eye\", \"animal 1 right eye\", \"animal 1 nose\"",
-      "max_length": 400,
+      "max_length": 700,
       "sampling_mode": "off",
       "thinking": false,
       "use_default_template": true,
@@ -1064,7 +1032,7 @@
   "75": {
     "inputs": {
       "prompt": "Point to the eyes and the nose of every animal in this image. For each animal output three points: its left eye, its right eye and the tip of its nose. Output only JSON, a list of entries, each with \"point_2d\": [x, y] and \"label\" such as \"animal 1 left eye\", \"animal 1 right eye\", \"animal 1 nose\"",
-      "max_length": 400,
+      "max_length": 700,
       "sampling_mode": "off",
       "thinking": false,
       "use_default_template": true,
@@ -1312,6 +1280,152 @@
     "class_type": "PreviewImage",
     "_meta": {
       "title": "Превью: портрет до SDXL со вставкой"
+    }
+  },
+  "97": {
+    "inputs": {
+      "protect": 2,
+      "feather": 2,
+      "limit": 0,
+      "image": [
+        "105",
+        0
+      ],
+      "mask": [
+        "94",
+        0
+      ],
+      "canvas": [
+        "28",
+        2
+      ]
+    },
+    "class_type": "PetFlattenBackground",
+    "_meta": {
+      "title": "Ровный фон после SDXL: от 2 px за кромкой"
+    }
+  },
+  "98": {
+    "inputs": {
+      "expand": -12,
+      "tapered_corners": true,
+      "mask": [
+        "94",
+        0
+      ]
+    },
+    "class_type": "GrowMask",
+    "_meta": {
+      "title": "Кромка: маска животных минус 12 px"
+    }
+  },
+  "99": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "operation": "subtract",
+      "destination": [
+        "94",
+        0
+      ],
+      "source": [
+        "98",
+        0
+      ]
+    },
+    "class_type": "MaskComposite",
+    "_meta": {
+      "title": "Кромка: кольцо 12 px у контура"
+    }
+  },
+  "100": {
+    "inputs": {
+      "mask": [
+        "99",
+        0
+      ]
+    },
+    "class_type": "MaskToImage",
+    "_meta": {
+      "title": "Кольцо -> картинка"
+    }
+  },
+  "101": {
+    "inputs": {
+      "upscale_method": "bilinear",
+      "scale_by": 1.5,
+      "image": [
+        "100",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "Кольцо x1.5"
+    }
+  },
+  "102": {
+    "inputs": {
+      "blur_radius": 4,
+      "sigma": 2.0,
+      "image": [
+        "101",
+        0
+      ]
+    },
+    "class_type": "ImageBlur",
+    "_meta": {
+      "title": "Мягкое кольцо"
+    }
+  },
+  "103": {
+    "inputs": {
+      "channel": "red",
+      "image": [
+        "102",
+        0
+      ]
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Кольцо -> маска"
+    }
+  },
+  "104": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "scale_by": 1.5,
+      "image": [
+        "28",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "Компоновка x1.5 (чёткая кромка)"
+    }
+  },
+  "105": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "destination": [
+        "45",
+        0
+      ],
+      "source": [
+        "104",
+        0
+      ],
+      "mask": [
+        "103",
+        0
+      ]
+    },
+    "class_type": "ImageCompositeMasked",
+    "_meta": {
+      "title": "Чёткая кромка из компоновки поверх SDXL"
     }
   }
 }
